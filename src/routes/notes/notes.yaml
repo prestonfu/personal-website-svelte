@@ -1,4 +1,10 @@
 research:
+  - title: "Batched Bandits"
+    date: 2026-11-15
+    summary: >
+      Minimax regret bounds for multi-armed bandits with batched feedback.
+    link: /assets/pdf/batched-bandits.pdf
+
   - title: "Imitation Learning"
     date: 2026-11-03
     summary: >
