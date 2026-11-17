@@ -3,5 +3,5 @@ import { redirect } from "@sveltejs/kit";
 export const prerender = false;
 
 export function load() {
-  throw redirect(308, "/#writing");
+  throw redirect(308, "/?scribbles=1#writing");
 }

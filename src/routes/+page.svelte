@@ -1,18 +1,24 @@
 <script lang="ts">
   import { browser } from "$app/environment";
   import { onMount, tick } from "svelte";
+  import { flip } from "svelte/animate";
+  import { cubicOut } from "svelte/easing";
+  import { fade } from "svelte/transition";
   import ArrowUpRight from "lucide-svelte/icons/arrow-up-right";
 
   import Seo from "$lib/components/Seo.svelte";
+  import DrawingIcon from "$lib/components/DrawingIcon.svelte";
   import { formatTime } from "$lib/utils";
-  import notes from "./notes/notes.yaml";
   import Project from "./projects/Project.svelte";
+  import scribbles from "./scribbles.yaml";
+  import writing from "./writing.yaml";
 
   type Writing = {
     title: string;
     date: string | Date;
     summary: string;
     link: string;
+    icon?: string;
   };
 
   type NavItem = {
@@ -48,6 +54,10 @@
     { id: "writing", label: "Writing" },
   ];
 
+  const writingItems = writing as Writing[];
+  const scribbleItems = Object.values(scribbles as Record<string, Writing[]>)
+    .flat();
+
   const contactLinks: ContactLink[] = [
     { label: "email", copyText: emailAddress },
     {
@@ -77,11 +87,62 @@
     (a, b) => timeValue(projects[b].date) - timeValue(projects[a].date),
   );
 
-  $: writingItems = [
-    ...((notes as any).research ?? []),
-    ...((notes as any).courses ?? []),
-    ...((notes as any).artifacts ?? []),
-  ].sort((a: Writing, b: Writing) => timeValue(b.date) - timeValue(a.date));
+  let showScribbles = false;
+  let homeEl: HTMLElement | null = null;
+  let contactEl: HTMLElement | null = null;
+  let homeMinHeight = 0;
+  let writingMotionDuration = 0;
+
+  $: visibleWriting = [
+    ...writingItems,
+    ...(showScribbles ? scribbleItems : []),
+  ].sort((a, b) => timeValue(b.date) - timeValue(a.date));
+
+  async function toggleScribbles() {
+    if (!homeEl) return;
+
+    const scrollTop = window.scrollY;
+    const outsideHeight =
+      document.documentElement.scrollHeight -
+      homeEl.getBoundingClientRect().height;
+
+    // Leave only the scroll room needed to avoid a jump when the page shrinks.
+    homeMinHeight = showScribbles
+      ? Math.max(0, Math.ceil(scrollTop + window.innerHeight - outsideHeight))
+      : 0;
+    writingMotionDuration = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches
+      ? 0
+      : 150;
+    showScribbles = !showScribbles;
+
+    await tick();
+    window.scrollTo({ top: scrollTop, behavior: "instant" });
+    scheduleMeasure();
+  }
+
+  function releaseScribbleScrollRoom() {
+    if (!homeMinHeight || !homeEl?.parentElement || !contactEl) return;
+
+    const bottomPadding = parseFloat(
+      getComputedStyle(homeEl.parentElement).paddingBottom,
+    );
+    if (
+      contactEl.getBoundingClientRect().bottom + bottomPadding >=
+      window.innerHeight
+    ) {
+      homeMinHeight = 0;
+    }
+  }
+
+  function revealWriting(node: HTMLElement, { duration }: { duration: number }) {
+    // A reversed outro must put the row back into the grid before it moves.
+    for (const property of ["position", "width", "height", "transform"]) {
+      node.style.removeProperty(property);
+    }
+    return fade(node, { duration, easing: cubicOut });
+  }
 
   let railEl: HTMLElement | null = null;
   let markerRefs: HTMLElement[] = [];
@@ -113,7 +174,9 @@
       : 21.6;
   $: railEasterDrop = railRungGap;
   $: railEasterTextTop =
-    (markerPositions[1] ?? railRungGap * 2) + railEasterDrop + 0.6 * 16;
+    (markerPositions[navItems.length - 1] ?? railRungGap * navItems.length) +
+    railEasterDrop +
+    0.6 * 16;
 
   function clamp(value: number, min: number, max: number) {
     return Math.min(Math.max(value, min), max);
@@ -259,7 +322,7 @@
     sliderLanded = false;
   }
 
-  function setRailSliderToWriting() {
+  function setRailSliderToLastSection() {
     const lastIndex = navItems.length - 1;
     sliderTop = markerPositions[lastIndex] ?? sliderTop;
     sliderOpacity = 1;
@@ -276,7 +339,7 @@
     if (!railUsesSlider) return;
 
     clearRailEasterResetTimer();
-    setRailSliderToWriting();
+    setRailSliderToLastSection();
     railEasterState = "active";
   }
 
@@ -340,6 +403,7 @@
   }
 
   function handleViewportChange() {
+    releaseScribbleScrollRoom();
     updateRailMode();
     scheduleMeasure();
     monitorBottomHold();
@@ -491,6 +555,9 @@
   onMount(() => {
     if (!browser) return;
 
+    showScribbles =
+      new URLSearchParams(window.location.search).get("scribbles") === "1";
+
     let resizeObserver: ResizeObserver | null = null;
 
     tick().then(() => {
@@ -531,7 +598,11 @@
 
 <Seo title="Preston Fu" description="PhD student at the University of Washington" />
 
-<div class="home-shell">
+<div
+  class="home-shell"
+  bind:this={homeEl}
+  style:min-height={`${homeMinHeight}px`}
+>
   <aside class="side" aria-label="Section navigation">
     <a href="/" class="name" aria-label="Preston Fu home">Preston Fu</a>
     <nav class="rail" bind:this={railEl}>
@@ -621,22 +692,44 @@
       aria-label="Writing"
       use:registerSection={"writing"}
     >
-      <!-- <hr class="section-divider" aria-hidden="true" /> -->
-      <h2 class="section-heading">Writing</h2>
-      <div class="writing-list">
-        {#each writingItems as item}
+      <div class="writing-header">
+        <h2 class="section-heading">Writing</h2>
+        <button
+          type="button"
+          class="scribbles-toggle"
+          aria-expanded={showScribbles}
+          aria-controls="writing-list"
+          on:click={toggleScribbles}
+        >
+          <span aria-hidden="true">{showScribbles ? "−" : "+"}</span>
+          scribbles
+        </button>
+      </div>
+      <div id="writing-list" class="writing-list">
+        {#each visibleWriting as item (item.link)}
           <a
             class="writing-card"
             href={item.link}
             target="_blank"
             rel="noreferrer"
+            animate:flip={{ duration: writingMotionDuration, easing: cubicOut }}
+            in:revealWriting={{ duration: writingMotionDuration }}
+            out:fade={{ duration: writingMotionDuration, easing: cubicOut }}
           >
             <span class="writing-date">{formatTime("%b %Y", item.date)}</span>
             <span class="writing-copy">
               <span class="writing-title">
                 {item.title}
-                <span class="external-icon">
-                  <ArrowUpRight size={16} />
+                <span
+                  class="external-icon"
+                  class:doodle={Boolean(item.icon)}
+                  aria-hidden="true"
+                >
+                  {#if item.icon}
+                    <DrawingIcon src={item.icon} enabled={showScribbles} />
+                  {:else}
+                    <ArrowUpRight size={16} />
+                  {/if}
                 </span>
               </span>
               <span class="writing-summary">{item.summary}</span>
@@ -646,7 +739,7 @@
       </div>
     </section>
 
-    <section class="contact" aria-label="Contact">
+    <section class="contact" aria-label="Contact" bind:this={contactEl}>
       {#each contactLinks as link}
         {#if link.copyText}
           <button
@@ -703,8 +796,9 @@
   }
 
   .side {
-    position: sticky;
-    top: 2rem;
+    position: fixed;
+    top: 8rem;
+    width: 9rem;
     align-self: start;
     min-height: 18rem;
   }
@@ -879,6 +973,7 @@
   }
 
   .content {
+    grid-column: 2;
     min-width: 0;
     @apply text-md;
     line-height: 1.55;
@@ -916,16 +1011,60 @@
     gap: 0.85rem;
   }
 
+  .writing-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .writing-header .section-heading {
+    margin-bottom: 0;
+  }
+
+  .scribbles-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font: inherit;
+    @apply text-sm;
+    line-height: 1.28;
+    padding: 0.28rem 0.4rem;
+    margin-right: -0.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .scribbles-toggle:hover {
+    background: var(--color-surface-hover);
+    color: #000;
+  }
+
+  .scribbles-toggle:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 0.25rem;
+  }
+
   .writing-list {
+    position: relative;
     display: grid;
     gap: 0.28rem;
+    overflow-anchor: none;
   }
 
   .writing-card {
     display: grid;
     grid-template-columns: 5.4rem minmax(0, 1fr);
     column-gap: 1rem;
-    align-items: start;
+    align-items: baseline;
     margin: 0 -0.7rem;
     padding: 0.58rem 0.7rem 0.64rem;
     color: inherit;
@@ -940,7 +1079,6 @@
   }
 
   .writing-date {
-    padding-top: 0.1rem;
     color: var(--color-text-subtle);
     @apply text-sm;
     line-height: 1.35;
@@ -966,6 +1104,19 @@
     vertical-align: -0.12em;
   }
 
+  .external-icon.doodle {
+    position: relative;
+    width: 2rem;
+    height: 1em;
+  }
+
+  .external-icon.doodle :global(.drawing-icon) {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
   .writing-summary {
     color: var(--color-text-muted);
     @apply text-base;
@@ -975,7 +1126,7 @@
   .contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0.25rem 0.75rem;
     margin-top: clamp(1.5rem, 4vw, 2.5rem);
   }
 
@@ -985,8 +1136,8 @@
     border: 0;
     background: transparent;
     font: inherit;
-    padding: 0.35rem 0.7rem;
-    margin-left: -0.7rem;
+    padding: 0.35rem 0.4rem;
+    margin-left: -0.4rem;
     color: #000;
     cursor: pointer;
     transition:
@@ -1062,6 +1213,7 @@
 
     .side {
       position: static;
+      width: auto;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -1133,6 +1285,10 @@
       gap: 0.75rem;
     }
 
+    .writing-header {
+      margin-bottom: 1rem;
+    }
+
     .writing-card {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.18rem;
@@ -1143,6 +1299,7 @@
     .writing-date {
       @apply text-xs;
     }
+
   }
 
   @media (max-width: 360px) {

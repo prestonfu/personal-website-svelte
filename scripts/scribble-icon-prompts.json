@@ -1,0 +1,38 @@
+{
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Use case: stylized-concept. Asset type: an extremely raw, sparse pen scribble for a personal website. Input image 1 is the user's STYLE REFERENCE ONLY. Input image 2 contains close-up crops from that same reference: study its wild, impulsive, scratchy gestures, loose crossings, flyaway ends and irregular rhythm. Do not copy the collage layout or add its other objects. Draw ONE isolated subject on pure white, centered with generous blank margins. The user specifically wants ONLY A FEW LINES: about 3 to 7 quick, careless pen gestures. Each gesture can wobble, loop, cross itself, and overshoot. Reduce the object to an ambiguous suggestion of its rough shape. It should take a moment of interpretation to see the subject. Imagine a hurried distracted person drawing from memory without lifting or correcting the pen carefully. Make contours open, lopsided, tangled and unfinished, with stray ends. Sparse black lines and lots of open white space. Do not make a complete illustration or a tidy icon. NO hatch shading, texture marks, detail, smooth enclosing contour, perfect circles, symmetry, polished cartoon, clean vector geometry, line-art illustration, solid black areas, gray, color, shadows, paper texture, text, border or watermark. The result must feel like the most impulsive scribbles in the uploaded reference. CRITICAL: stop drawing early. Use fewer lines than you think necessary. Think sparse abstract gesture drawing with a single pen, not an illustrated doodle. Do not retrace every edge. A shape may have large missing portions. No elaborate loops, tiny detail, photographed paper or depth-of-field blur. Flat black on flat white.",
+  "icons": [
+    {
+      "name": "cowboy-hat",
+      "subject": "A barely suggested cowboy hat. Use just two or three wild crooked gestures: one loosely swept looping brim, one lopsided pinched crown above it, perhaps one wandering retrace. Leave gaps, crossings and trailing pen ends. Hint at a wide brim with curled ends and a dented western crown; do not carefully outline either. No band, stitches, decoration, shading or small details. It should look like a hat accidentally emerging from a very quick scribble."
+    },
+    {
+      "name": "carrot",
+      "subject": "A barely suggested diagonal carrot, using just three or four careless gestures. One long wandering tapered V suggests the root, with an open uneven top and a loose overshoot at the tip. One or two wild looping zigzags suggest the leafy tuft. A single accidental crossing or retrace is enough. No careful individual leaves, stripes, root texture or shading. Mostly blank space; the viewer should infer carrot from the tapered gesture and messy tuft."
+    },
+    {
+      "name": "ray-tracing",
+      "subject": "A very raw ray-tracing scribble in ONLY FIVE pen gestures total. Gesture 1: one crooked top wall. Gesture 2: one crooked right wall. Gesture 3: one crooked bottom wall. Those three walls form a ] shape, completely OPEN ON THE LEFT, with no left wall or stubs. Gesture 4: ONE SINGLE CONTINUOUS angular ray, going from outside on the left to the top wall, then the right wall, then the bottom wall, then the top wall, and finally back out to the left. Follow the exact connected route in input image 3, but make the line wobble naturally and overshoot slightly at corners. Every segment remains connected at its bounce point. Gesture 5: one small arrow tick on the incoming portion of that same continuous ray. No separate incoming arrow, circled bounce points, extra arrows, repeated walls, hatch marks or loops. Only three single-line walls plus one uninterrupted bouncing line and its tiny arrow tick. The lines must feel scribbled and uneven, not technically drafted."
+    },
+    {
+      "name": "robot-head",
+      "subject": "A friendly robot head drawn as a SPARSE RAW SCRIBBLE with binocular-like eyes inspired by WALL-E. Exactly SEVEN careless pen marks: 1 and 2 are two big uneven angular eye pods side by side, each drawn with ONE SINGLE OPEN LOOP, roughly a skewed trapezoid with softened corners, wide at the outside and narrow at the central bridge. Tilt them slightly differently; leave each loop unfinished. 3 and 4 are one tiny quick pupil squiggle inside each pod. 5 is a single crooked incomplete U gesture below the eyes, barely suggesting a box-shaped head with one long stray end. 6 is one tiny upward curve for a gentle smile. 7 is one bent off-center antenna flick. That is the ENTIRE drawing. No repeated outline loops, NO circular or oval spectacle frames, no concentric iris circles, no ears, neck, body, shading, teeth or details. The eye pods should feel like WALL-E binocular eye housings, angular and curious rather than round owl eyes. Preserve raw shaky pen lines, uneven proportions, open gaps and accidental overshoots. Not a polished cartoon or detailed WALL-E illustration. Mostly blank space."
+    },
+    {
+      "name": "pancakes",
+      "subject": "A pancake stack merely suggested by three or four loose squashed horizontal loops, scribbled one below the other, with irregular overlaps, crossings, open ends and different widths. Almost like a lopsided flattened spring. Do not draw separate perfectly outlined pancakes or add a butter square. No plate, syrup, food texture, hatching or shading. Only a few wandering pen lines, with the viewer inferring pancakes from the rough stacked shape."
+    },
+    {
+      "name": "sphere",
+      "subject": "A rough spherical knot suggested by ONLY TWO wandering continuous pen strokes, each making at most THREE irregular loops. This means about SIX LOOPS TOTAL, not dozens. Tangle them loosely in different directions, with lopsided curves, flyaway tails and a few angular overshoots. Let the strokes cross about six to ten times. The overall mass only vaguely suggests a sphere. Leave the inside very open and mostly blank. No enclosing circular contour, regular ellipses, wireframe grid, orbit, shaded areas, fine texture, paper, photography or blur. Two raw uneven black pen trajectories on completely white."
+    },
+    {
+      "name": "rainbow",
+      "subject": "A rainbow barely suggested by THREE or FOUR careless arching pen gestures. A few lopsided upside-down U curves overlap and wander, with different heights, uneven spacing, loose crossings and stray ends. The arch ends should stop at different heights rather than lining up. Let one gesture accidentally retrace a small section or overshoot. Do not carefully draw concentric semicircles or enclosed rainbow bands. Only black pen lines and open white space; no colors, clouds, sun, horizon, decoration or shading. A very quick scribble from which the viewer can infer a rainbow."
+    },
+    {
+      "name": "crosshatch",
+      "subject": "A very sparse CROSSHATCH scribble is the entire drawing. Crosshatching is the required subject, so the general rule against hatch shading only excludes shading other objects. Draw EXACTLY SIX SINGLE OPEN STROKES TOTAL: THREE wandering diagonal lines rising to the right, crossed by THREE wandering diagonal lines falling to the right. Like a carelessly drawn tilted tic-tac-toe grid with one extra stroke in each direction. Each line is drawn only ONCE, with a little wobble or kink and a loose stray end. No doubled strokes, no closed loops, no zigzag retracing, no additional lines. Leave LARGE WHITE GAPS and make the spacing uneven and the line lengths very different. The six marks loosely suggest a little irregular woven patch with ragged open edges. No border, neat lattice, dense mesh, shading, axes, labels or extra objects. Six quick irregular pen lines, no more."
+    }
+  ]
+}

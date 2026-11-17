@@ -1,0 +1,36 @@
+- title: "Progressive Point Matching"
+  date: 2026-09-01
+  summary: >
+    How can we scalably train LLMs with RL toward long-horizon tasks?
+    We propose a simple dense credit assignment method that generalizes
+    imitation learning and standard outcome-level RL.
+  link: /notes/ppm/
+  icon: /assets/icons/scribbles/rainbow.svg
+  newTab: false
+
+- title: "Scaling Laws for Value-Based RL"
+  date: 2025-09-05
+  summary: >
+    With the right design decisions, value-based reinforcement learning
+    admits predictable scaling.
+  link: https://value-scaling.github.io/
+  icon: /assets/icons/scribbles/crosshatch.svg
+
+- title: "Berkeley CS 184: Computer Graphics and Imaging"
+  date: 2024-05-19
+  summary: >
+    All things graphics: rasterization, filtering and sampling, geometry,
+    materials, light transport and image synthesis, cameras, physical
+    simulation, virtual reality, etc. (I was a teaching assistant for this course
+    and helped redesign lots of discussions!)
+  link: /assets/pdf/CS184_Notes.pdf
+  icon: /assets/icons/scribbles/ray-tracing.svg
+
+- title: "Berkeley CS 285: Deep Reinforcement Learning"
+  date: 2023-12-15
+  summary: >
+    Reinforcement learning, control, and deep learning.
+    Imitation learning; model-free, model-based, and offline algorithms;
+    multitask learning.
+  link: /assets/pdf/CS285_Notes.pdf
+  icon: /assets/icons/scribbles/robot-head.svg

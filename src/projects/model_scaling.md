@@ -19,6 +19,7 @@ _NeurIPS_, 2025
 
 [arXiv](https://arxiv.org/abs/2508.14881)
 [blog](https://value-scaling.github.io/)
+[code](https://github.com/prestonfu/model_scaling)
 [twitter](https://x.com/preston_fu/status/1962920781387882841)
 
 <!-- We analyze the interplay of model size, UTD, and batch size. For

@@ -19,6 +19,7 @@ _ICML_, 2025 \
 _ICLR Robot Learning Workshop_, 2025 (**oral**)
 
 [arXiv](https://arxiv.org/abs/2502.04327)
+[code](https://github.com/prestonfu/qscaled)
 [twitter](https://x.com/_oleh/status/1889016893140516880)
 
 <!-- [poster](/assets/pdf/utd_scaling_poster_icml.pdf) -->
