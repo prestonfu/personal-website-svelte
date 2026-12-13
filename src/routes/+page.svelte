@@ -62,7 +62,7 @@
     { label: "email", copyText: emailAddress },
     {
       label: "scholar",
-      href: "https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=VjtRFvEAAAAJ",
+      href: "https://scholar.google.com/citations?user=Ejt0Z0oAAAAJ",
     },
     { label: "github", href: "https://github.com/prestonfu" },
     { label: "strava", href: "https://strava.app.link/wlebb9cWh6b" },
@@ -675,12 +675,11 @@
       aria-label="Research"
       use:registerSection={"research"}
     >
-      <!-- <hr class="section-divider" aria-hidden="true" /> -->
       <h2 class="section-heading">Research</h2>
       <div class="research-list">
         {#each projectsByDate as id (id)}
           <article id={trimName(id)}>
-            <Project data={projects[id]} stars={null} />
+            <Project data={projects[id]} />
           </article>
         {/each}
       </div>
@@ -990,12 +989,6 @@
     scroll-margin-top: 2rem;
     margin-top: var(--divider-gap);
   }
-
-  /* .section-divider {
-    width: 100%;
-    margin-bottom: var(--divider-gap);
-    border-color: var(--color-rule);
-  } */
 
   .section-heading {
     margin-bottom: 1.2rem;
