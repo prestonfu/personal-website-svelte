@@ -16,7 +16,7 @@
   <div class="row">
     <span>Scholar</span>
     <hr />
-    <a class="link whitespace-nowrap" href="https://scholar.google.com/citations?user=Ejt0Z0oAAAAJ&hl=enhttps://scholar.google.com/citations?user=Ejt0Z0oAAAAJ" target="_blank"
+    <a class="link whitespace-nowrap" href="https://scholar.google.com/citations?user=Ejt0Z0oAAAAJ" target="_blank"
       >click</a
     >
   </div>
